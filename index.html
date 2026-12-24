@@ -168,7 +168,6 @@ function drawChart(){
  ctx.fillStyle='#2878c7';ctx.fillRect(L,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('HB20',L+15,H-2);
  ctx.fillStyle='#15966b';ctx.fillRect(L+75,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('Dolphin Mini',L+90,H-2);
  // Diferença positiva significa Dolphin mais caro; negativa, Dolphin mais barato.
- const delta=pt=>pt[1]-Hdata[pt.index]?.[1];
  const finalDelta=Edata[Edata.length-1][1]-Hdata[Hdata.length-1][1];
  // Ignora a igualdade inicial em zero e procura a primeira troca real de vantagem.
  let cross=null;
