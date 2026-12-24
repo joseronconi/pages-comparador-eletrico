@@ -72,9 +72,9 @@ footer{color:#687481;font-size:.78rem;line-height:1.5;margin:20px 2px}
 <section class="panel">
 <h2>3. Resultado mensal estimado</h2>
 <div class="kpis">
- <div class="kpi"><span>Custo mensal HB20, incluindo depreciação</span><strong id="iceMonthly">—</strong></div>
- <div class="kpi"><span>Custo mensal Dolphin, incluindo depreciação</span><strong id="evMonthly">—</strong></div>
- <div class="kpi"><span>Diferença mensal (Dolphin menos HB20)</span><strong id="deltaMonthly">—</strong></div>
+ <div class="kpi"><span id="iceMonthlyLabel">Custo mensal Hyundai HB20 1.0, incluindo depreciação</span><strong id="iceMonthly">—</strong></div>
+ <div class="kpi"><span id="evMonthlyLabel">Custo mensal BYD Dolphin Mini GL, incluindo depreciação</span><strong id="evMonthly">—</strong></div>
+ <div class="kpi"><span id="deltaMonthlyLabel">Diferença mensal (BYD Dolphin Mini GL menos Hyundai HB20 1.0)</span><strong id="deltaMonthly">—</strong></div>
  <div class="kpi"><span>Diferença de preço na compra</span><strong id="purchaseGap">—</strong></div>
 </div>
 <table>
@@ -92,10 +92,10 @@ footer{color:#687481;font-size:.78rem;line-height:1.5;margin:20px 2px}
 <section class="panel">
 <h2>4. Resultado ao final do período</h2>
 <div class="kpis">
- <div class="kpi"><span>Valor estimado de revenda HB20</span><strong id="iceResale">—</strong></div>
- <div class="kpi"><span>Valor estimado de revenda Dolphin</span><strong id="evResale">—</strong></div>
- <div class="kpi"><span>Custo total econômico HB20</span><strong id="iceFive">—</strong></div>
- <div class="kpi"><span>Custo total econômico Dolphin</span><strong id="evFive">—</strong></div>
+ <div class="kpi"><span id="iceResaleLabel">Valor estimado de revenda Hyundai HB20 1.0</span><strong id="iceResale">—</strong></div>
+ <div class="kpi"><span id="evResaleLabel">Valor estimado de revenda BYD Dolphin Mini GL</span><strong id="evResale">—</strong></div>
+ <div class="kpi"><span id="iceFiveLabel">Custo total econômico Hyundai HB20 1.0</span><strong id="iceFive">—</strong></div>
+ <div class="kpi"><span id="evFiveLabel">Custo total econômico BYD Dolphin Mini GL</span><strong id="evFive">—</strong></div>
 </div>
 <p id="conclusion" class="note" style="margin-top:16px"></p>
 <p class="hint">Custo econômico = despesas de uso acumuladas + perda de valor do veículo. O preço de compra não é somado novamente: sua parcela não recuperada aparece como depreciação. Não inclui financiamento, custo de oportunidade do dinheiro, pneus, licenciamento, reparos, instalação de carregador ou diferenças de tarifa por local/horário.</p>
@@ -111,7 +111,7 @@ footer{color:#687481;font-size:.78rem;line-height:1.5;margin:20px 2px}
 <p id="crossing" class="note" style="margin-top:14px"></p>
 </section>
 
-<footer>Simulação estimativa, não é cotação nem garantia de preço de venda. Ajuste os valores com cotações reais de seguro e revisões e consulte a FIPE para a versão e o ano-modelo corretos.</footer>, não cotação nem previsão garantida. Para uma comparação mais precisa, substitua as premissas por propostas reais de seguro, preços das revisões e valores FIPE da versão e ano-modelo exatos. A FIPE é referência média nacional e não garante preço de venda.</footer>
+<footer>Simulação estimativa, não é cotação nem garantia de preço de venda. Use cotações reais de seguro e revisões e consulte a FIPE para a versão e o ano-modelo corretos.</footer>
 </div>
 <script>
 const ids=['iceName','evName','km','city','years','evPrice','icePrice','gas','electricity','iceCity','iceRoad','evUse','iceInsurance','evInsurance','iceReview','evReview','iceTax','evTax','iceDep','evDep'];
