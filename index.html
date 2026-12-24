@@ -92,8 +92,8 @@ footer{color:#687481;font-size:.78rem;line-height:1.5;margin:20px 2px}
 </section>
 
 <section class="panel">
-<h2>5. Gráfico de custo acumulado</h2>
-<p class="hint">As curvas mostram quanto cada carro já custou desde a compra, somando despesas de uso e perda de valor ao longo do tempo. O ponto de cruzamento indica quando um veículo passa a ter custo acumulado menor que o outro. O gráfico acompanha os campos editáveis acima.</p>
+<h2>5. Dinheiro desembolsado e custo líquido</h2>
+<p class="hint">O gráfico começa com o preço de compra de cada carro, soma as despesas de uso ao longo do período e desconta o valor estimado de revenda no último ponto. Assim, o valor final representa o custo líquido da operação: compra + despesas − revenda. A revenda é considerada somente no encerramento do período.</p>
 <div class="grid" style="margin-bottom:12px">
  <div class="field"><label for="axis">Eixo horizontal</label><select id="axis" style="width:100%;padding:10px;border:1px solid #cbd3dc;border-radius:9px;font:inherit"><option value="year">Tempo (anos)</option><option value="km">Quilometragem acumulada</option></select></div>
 </div>
@@ -154,9 +154,15 @@ function drawChart(){
  const count=1000, Hdata=[], Edata=[]; let maxY=0;
  for(let i=0;i<=count;i++){
    const x=maxX*i/count, t=mode==='year'?x:(km>0?x/km:0), months=t*12;
-   const hv=(hFuel+hFixed)*months+hp*(1-Math.pow(1-hRate,t));
-   const ev=(eFuel+eFixed)*months+ep*(1-Math.pow(1-eRate,t));
+   // Fluxo acumulado: compra + despesas correntes; a revenda será abatida no último ponto.
+   const hv=hp+(hFuel+hFixed)*months;
+   const ev=ep+(eFuel+eFixed)*months;
    Hdata.push([x,hv]); Edata.push([x,ev]); maxY=Math.max(maxY,hv,ev);
+ }
+ // No encerramento, desconta o valor estimado de revenda de cada veículo.
+ Hdata[Hdata.length-1][1]-=hp*Math.pow(1-hRate,years);
+ Edata[Edata.length-1][1]-=ep*Math.pow(1-eRate,years);
+ maxY=Math.max(...Hdata.map(p=>p[1]),...Edata.map(p=>p[1]));
  }
  maxY=Math.max(1000,Math.ceil(maxY/5000)*5000);
  ctx.clearRect(0,0,W,H); ctx.font='11px system-ui'; ctx.fillStyle='#64717e'; ctx.strokeStyle='#e6ebef'; ctx.lineWidth=1;
@@ -171,7 +177,7 @@ function drawChart(){
  const finalDelta=Edata[Edata.length-1][1]-Hdata[Hdata.length-1][1];
  // Ignora a igualdade inicial em zero e procura a primeira troca real de vantagem.
  let cross=null;
- for(let i=2;i<Hdata.length;i++){
+ for(let i=1;i<Hdata.length;i++){
    const d0=Edata[i-1][1]-Hdata[i-1][1];
    const d1=Edata[i][1]-Hdata[i][1];
    if(d0*d1<0 || (d1===0 && d0!==0)){
