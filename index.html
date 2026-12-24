@@ -163,7 +163,6 @@ function drawChart(){
  Hdata[Hdata.length-1][1]-=hp*Math.pow(1-hRate,years);
  Edata[Edata.length-1][1]-=ep*Math.pow(1-eRate,years);
  maxY=Math.max(...Hdata.map(p=>p[1]),...Edata.map(p=>p[1]));
- }
  maxY=Math.max(1000,Math.ceil(maxY/5000)*5000);
  ctx.clearRect(0,0,W,H); ctx.font='11px system-ui'; ctx.fillStyle='#64717e'; ctx.strokeStyle='#e6ebef'; ctx.lineWidth=1;
  for(let j=0;j<=4;j++){const y=T+(H-T-B)*j/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.fillText(money(maxY*(1-j/4)).replace(',00',''),4,y+4)}
