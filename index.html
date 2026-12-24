@@ -151,7 +151,7 @@ function drawChart(){
  const eFixed=n('evInsurance')/12+ep*n('evTax')/1200+n('evReview')/12;
  const hRate=n('iceDep')/100, eRate=n('evDep')/100;
  const mode=$('axis').value, maxX=mode==='year'?years:years*km;
- const count=100, Hdata=[], Edata=[]; let maxY=0;
+ const count=1000, Hdata=[], Edata=[]; let maxY=0;
  for(let i=0;i<=count;i++){
    const x=maxX*i/count, t=mode==='year'?x:(km>0?x/km:0), months=t*12;
    const hv=(hFuel+hFixed)*months+hp*(1-Math.pow(1-hRate,t));
@@ -178,7 +178,7 @@ function drawChart(){
      break;
    }
  }
- $('crossing').textContent=cross===null?'As curvas não se cruzam dentro do período selecionado. Isso significa que, com estas premissas, um carro não passa o outro em custo acumulado durante o intervalo mostrado.':`Ponto de cruzamento estimado: ${mode==='year'?cross.toFixed(1)+' anos':Math.round(cross).toLocaleString('pt-BR')+' km acumulados'}. Nesse ponto, os custos acumulados ficam aproximadamente iguais.`;
+ $('crossing').textContent=cross===null?'As curvas não se cruzam dentro do período selecionado. Isso significa que, com estas premissas, um carro não passa o outro em custo acumulado durante o intervalo mostrado.':`Ponto de cruzamento estimado: ${mode==='year'?cross.toFixed(2)+' anos':Math.round(cross).toLocaleString('pt-BR')+' km acumulados'}. Nesse ponto, os custos acumulados ficam aproximadamente iguais.`;
 }
 const originalCalculate=calculate;
 calculate=function(){originalCalculate();drawChart()};
