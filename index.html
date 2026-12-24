@@ -167,18 +167,28 @@ function drawChart(){
  line(Hdata,'#2878c7');line(Edata,'#15966b');
  ctx.fillStyle='#2878c7';ctx.fillRect(L,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('HB20',L+15,H-2);
  ctx.fillStyle='#15966b';ctx.fillRect(L+75,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('Dolphin Mini',L+90,H-2);
- // Locate the first real crossing, ignoring the shared zero-cost starting point.
+ // Diferença positiva significa Dolphin mais caro; negativa, Dolphin mais barato.
+ const delta=pt=>pt[1]-Hdata[pt.index]?.[1];
+ const finalDelta=Edata[Edata.length-1][1]-Hdata[Hdata.length-1][1];
+ // Ignora a igualdade inicial em zero e procura a primeira troca real de vantagem.
  let cross=null;
  for(let i=2;i<Hdata.length;i++){
    const d0=Edata[i-1][1]-Hdata[i-1][1];
    const d1=Edata[i][1]-Hdata[i][1];
    if(d0*d1<0 || (d1===0 && d0!==0)){
-     const f=d0/(d0-d1);
-     cross=Hdata[i-1][0]+f*(Hdata[i][0]-Hdata[i-1][0]);
+     const fraction=d0/(d0-d1);
+     cross=Hdata[i-1][0]+fraction*(Hdata[i][0]-Hdata[i-1][0]);
      break;
    }
  }
- $('crossing').textContent=cross===null?'As curvas não se cruzam dentro do período selecionado. Isso significa que, com estas premissas, um carro não passa o outro em custo acumulado durante o intervalo mostrado.':`Ponto de cruzamento estimado: ${mode==='year'?cross.toFixed(2)+' anos':Math.round(cross).toLocaleString('pt-BR')+' km acumulados'}. Nesse ponto, os custos acumulados ficam aproximadamente iguais.`;
+ const fmtX=x=>mode==='year'?x.toFixed(2)+' anos':Math.round(x).toLocaleString('pt-BR')+' km acumulados';
+ const winner=finalDelta<0?'Dolphin Mini':'HB20';
+ const gap=Math.abs(finalDelta);
+ const gapText=winner+' fica '+money(gap)+' '+(mode==='year'?'mais barato ao final de '+years+' anos.':'mais barato ao final do período simulado.');
+ const crossingText=cross===null
+   ? 'Não há troca de vantagem (cruzamento real) dentro do período selecionado. '
+   : 'Ponto de equilíbrio: '+fmtX(cross)+'. A partir daí, o '+(finalDelta<0?'Dolphin Mini':'HB20')+' passa a ter menor custo acumulado. ';
+ $('crossing').textContent=crossingText+gapText;
 }
 const originalCalculate=calculate;
 calculate=function(){originalCalculate();drawChart()};
