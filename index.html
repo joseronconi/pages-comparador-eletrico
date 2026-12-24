@@ -167,9 +167,17 @@ function drawChart(){
  line(Hdata,'#2878c7');line(Edata,'#15966b');
  ctx.fillStyle='#2878c7';ctx.fillRect(L,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('HB20',L+15,H-2);
  ctx.fillStyle='#15966b';ctx.fillRect(L+75,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('Dolphin Mini',L+90,H-2);
- // Locate first crossing by interpolation between sampled cumulative-cost curves.
+ // Locate the first real crossing, ignoring the shared zero-cost starting point.
  let cross=null;
- for(let i=1;i<Hdata.length;i++){const d0=Edata[i-1][1]-Hdata[i-1][1],d1=Edata[i][1]-Hdata[i][1];if(d0===0||d0*d1<0){const f=(d0===d1)?0:d0/(d0-d1);cross=Hdata[i-1][0]+f*(Hdata[i][0]-Hdata[i-1][0]);break}}
+ for(let i=2;i<Hdata.length;i++){
+   const d0=Edata[i-1][1]-Hdata[i-1][1];
+   const d1=Edata[i][1]-Hdata[i][1];
+   if(d0*d1<0 || (d1===0 && d0!==0)){
+     const f=d0/(d0-d1);
+     cross=Hdata[i-1][0]+f*(Hdata[i][0]-Hdata[i-1][0]);
+     break;
+   }
+ }
  $('crossing').textContent=cross===null?'As curvas não se cruzam dentro do período selecionado. Isso significa que, com estas premissas, um carro não passa o outro em custo acumulado durante o intervalo mostrado.':`Ponto de cruzamento estimado: ${mode==='year'?cross.toFixed(1)+' anos':Math.round(cross).toLocaleString('pt-BR')+' km acumulados'}. Nesse ponto, os custos acumulados ficam aproximadamente iguais.`;
 }
 const originalCalculate=calculate;
