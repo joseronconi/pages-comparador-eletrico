@@ -1,1 +1,183 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador financeiro — Dolphin Mini x HB20</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#17202a;background:#f4f6f8}
+*{box-sizing:border-box}body{margin:0;padding:24px}.wrap{max-width:1100px;margin:auto}
+h1{font-size:clamp(1.6rem,4vw,2.25rem);margin:0 0 8px}.sub{color:#5d6875;margin:0 0 22px;line-height:1.5}
+.panel{background:white;border:1px solid #e1e6eb;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 2px 8px #17202a08}
+h2{font-size:1.15rem;margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+label{display:block;font-size:.88rem;color:#43505d;margin-bottom:6px}
+input[type=number]{width:100%;padding:10px 11px;border:1px solid #cbd3dc;border-radius:9px;font:inherit;background:#fff;color:#17202a}
+small,.hint{color:#66727f;font-size:.8rem;line-height:1.45}.field{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{background:#f7f9fb;border-radius:12px;padding:15px}.kpi span{display:block;color:#65717e;font-size:.82rem}.kpi strong{display:block;font-size:1.45rem;margin-top:5px}
+table{border-collapse:collapse;width:100%;font-size:.93rem}th,td{text-align:right;padding:11px 8px;border-bottom:1px solid #e8edf1}th:first-child,td:first-child{text-align:left}th{color:#5d6875;font-weight:600}
+.note{border-left:4px solid #d7a33d;padding:10px 13px;background:#fff9ed;border-radius:6px;color:#604b25;font-size:.88rem;line-height:1.5}
+.pill{display:inline-block;background:#edf3fa;padding:4px 9px;border-radius:999px;font-size:.78rem;color:#3d5874}
+footer{color:#687481;font-size:.78rem;line-height:1.5;margin:20px 2px}
+@media(max-width:600px){body{padding:13px}.panel{padding:15px}th,td{padding:9px 5px;font-size:.82rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Comparador financeiro</h1>
+<p class="sub">BYD Dolphin Mini GL x Hyundai HB20 1.0 — Porto Alegre/RS. Altere a quilometragem e as premissas; os resultados são recalculados automaticamente, sem precisar editar o código.</p>
 
+<section class="panel">
+<h2>1. Seu uso</h2>
+<div class="grid">
+ <div class="field"><label for="km">Quilômetros por mês</label><input id="km" type="number" min="0" step="100" value="1000"></div>
+ <div class="field"><label for="city">Percentual rodado na cidade (%)</label><input id="city" type="number" min="0" max="100" step="5" value="80"></div>
+ <div class="field"><label for="years">Período da comparação (anos)</label><input id="years" type="number" min="1" max="15" step="1" value="5"></div>
+</div>
+<p class="hint">O restante da quilometragem é considerado rodagem em estrada. Exemplo: 80% cidade e 20% estrada.</p>
+</section>
+
+<section class="panel">
+<h2>2. Premissas editáveis</h2>
+<div class="grid">
+ <div class="field"><label for="evPrice">Preço Dolphin Mini (R$)</label><input id="evPrice" type="number" min="0" step="100" value="109990"></div>
+ <div class="field"><label for="icePrice">Preço HB20 (R$)</label><input id="icePrice" type="number" min="0" step="100" value="95190"></div>
+ <div class="field"><label for="gas">Gasolina (R$/litro)</label><input id="gas" type="number" min="0" step=".01" value="6.24"></div>
+ <div class="field"><label for="electricity">Energia (R$/kWh)</label><input id="electricity" type="number" min="0" step=".01" value=".85"></div>
+ <div class="field"><label for="iceCity">HB20 cidade (km/l)</label><input id="iceCity" type="number" min=".1" step=".1" value="13.3"></div>
+ <div class="field"><label for="iceRoad">HB20 estrada (km/l)</label><input id="iceRoad" type="number" min=".1" step=".1" value="15.4"></div>
+ <div class="field"><label for="evUse">Dolphin Mini (kWh/100 km)</label><input id="evUse" type="number" min=".1" step=".1" value="10.8"></div>
+ <div class="field"><label for="iceInsurance">Seguro HB20 (R$/ano)</label><input id="iceInsurance" type="number" min="0" step="50" value="1500"></div>
+ <div class="field"><label for="evInsurance">Seguro Dolphin (R$/ano)</label><input id="evInsurance" type="number" min="0" step="50" value="3829"></div>
+ <div class="field"><label for="iceReview">Revisões HB20 (R$/ano)</label><input id="iceReview" type="number" min="0" step="50" value="948"></div>
+ <div class="field"><label for="evReview">Revisões Dolphin (R$/ano)</label><input id="evReview" type="number" min="0" step="50" value="768"></div>
+ <div class="field"><label for="iceTax">IPVA HB20 (% ao ano)</label><input id="iceTax" type="number" min="0" max="10" step=".1" value="3"></div>
+ <div class="field"><label for="evTax">IPVA Dolphin (% ao ano)</label><input id="evTax" type="number" min="0" max="10" step=".1" value="3"></div>
+ <div class="field"><label for="iceDep">Desvalorização HB20 (% ao ano)</label><input id="iceDep" type="number" min="0" max="50" step=".1" value="5.7"></div>
+ <div class="field"><label for="evDep">Desvalorização Dolphin (% ao ano)</label><input id="evDep" type="number" min="0" max="50" step=".1" value="7"></div>
+</div>
+<p class="hint">Seguro, revisões, consumo e preços são estimativas iniciais trazidas da simulação anterior, não cotações individuais. IPVA foi parametrizado inicialmente em 3% para ambos apenas como hipótese editável, não como afirmação sobre a regra específica do elétrico. Confirme a legislação estadual e ajuste o campo do Dolphin conforme o enquadramento aplicável. O cálculo usa o preço de compra como aproximação da base do IPVA.</p>
+</section>
+
+<section class="panel">
+<h2>3. Resultado mensal estimado</h2>
+<div class="kpis">
+ <div class="kpi"><span>Custo mensal HB20, incluindo depreciação</span><strong id="iceMonthly">—</strong></div>
+ <div class="kpi"><span>Custo mensal Dolphin, incluindo depreciação</span><strong id="evMonthly">—</strong></div>
+ <div class="kpi"><span>Diferença mensal (Dolphin menos HB20)</span><strong id="deltaMonthly">—</strong></div>
+ <div class="kpi"><span>Diferença de preço na compra</span><strong id="purchaseGap">—</strong></div>
+</div>
+<table>
+<thead><tr><th>Componente mensal</th><th>HB20</th><th>Dolphin Mini</th></tr></thead>
+<tbody>
+<tr><td>Gasolina / energia</td><td id="iceFuel">—</td><td id="evEnergy">—</td></tr>
+<tr><td>Seguro</td><td id="iceInsM">—</td><td id="evInsM">—</td></tr>
+<tr><td>IPVA estimado</td><td id="iceTaxM">—</td><td id="evTaxM">—</td></tr>
+<tr><td>Revisões programadas</td><td id="iceRevM">—</td><td id="evRevM">—</td></tr>
+<tr><td>Depreciação estimada</td><td id="iceDepM">—</td><td id="evDepM">—</td></tr>
+<tr><th>Total mensal econômico</th><th id="iceTotal">—</th><th id="evTotal">—</th></tr>
+</tbody></table>
+</section>
+
+<section class="panel">
+<h2>4. Resultado ao final do período</h2>
+<div class="kpis">
+ <div class="kpi"><span>Valor estimado de revenda HB20</span><strong id="iceResale">—</strong></div>
+ <div class="kpi"><span>Valor estimado de revenda Dolphin</span><strong id="evResale">—</strong></div>
+ <div class="kpi"><span>Custo total econômico HB20</span><strong id="iceFive">—</strong></div>
+ <div class="kpi"><span>Custo total econômico Dolphin</span><strong id="evFive">—</strong></div>
+</div>
+<p id="conclusion" class="note" style="margin-top:16px"></p>
+<p class="hint">Custo econômico = despesas de uso acumuladas + perda de valor do veículo. O preço de compra não é somado novamente: sua parcela não recuperada aparece como depreciação. Não inclui financiamento, custo de oportunidade do dinheiro, pneus, licenciamento, reparos, instalação de carregador ou diferenças de tarifa por local/horário.</p>
+</section>
+
+<section class="panel">
+<h2>5. Gráfico de custo acumulado</h2>
+<p class="hint">As curvas mostram quanto cada carro já custou desde a compra, somando despesas de uso e perda de valor ao longo do tempo. O ponto de cruzamento indica quando um veículo passa a ter custo acumulado menor que o outro. O gráfico acompanha os campos editáveis acima.</p>
+<div class="grid" style="margin-bottom:12px">
+ <div class="field"><label for="axis">Eixo horizontal</label><select id="axis" style="width:100%;padding:10px;border:1px solid #cbd3dc;border-radius:9px;font:inherit"><option value="year">Tempo (anos)</option><option value="km">Quilometragem acumulada</option></select></div>
+</div>
+<div style="width:100%;overflow:hidden"><canvas id="costChart" height="300" style="width:100%;max-height:360px"></canvas></div>
+<p id="crossing" class="note" style="margin-top:14px"></p>
+</section>
+
+<footer>Ferramenta de simulação, não cotação nem previsão garantida. Para uma comparação mais precisa, substitua as premissas por propostas reais de seguro, preços das revisões e valores FIPE da versão e ano-modelo exatos. A FIPE é referência média nacional e não garante preço de venda.</footer>, não cotação nem previsão garantida. Para uma comparação mais precisa, substitua as premissas por propostas reais de seguro, preços das revisões e valores FIPE da versão e ano-modelo exatos. A FIPE é referência média nacional e não garante preço de venda.</footer>
+</div>
+<script>
+const ids=['km','city','years','evPrice','icePrice','gas','electricity','iceCity','iceRoad','evUse','iceInsurance','evInsurance','iceReview','evReview','iceTax','evTax','iceDep','evDep'];
+const $=id=>document.getElementById(id);
+const n=id=>Math.max(0,Number($(id).value)||0);
+const money=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+function calculate(){
+ const km=n('km'), city=Math.min(100,n('city'))/100, years=Math.max(1,n('years'));
+ const ep=n('evPrice'), hp=n('icePrice'), gas=n('gas'), elec=n('electricity');
+ const iceKmL=city*n('iceCity')+(1-city)*n('iceRoad');
+ // Média ponderada de litros por km, para não distorcer a mistura cidade/estrada.
+ const iceFuel=km*gas*(city/n('iceCity')+(1-city)/n('iceRoad'));
+ const evEnergy=km*n('evUse')/100*elec;
+ const hi=hp*n('iceTax')/100/12, ei=ep*n('evTax')/100/12;
+ const his=n('iceInsurance')/12, eis=n('evInsurance')/12;
+ const hr=n('iceReview')/12, er=n('evReview')/12;
+ const hd=hp*(1-Math.pow(1-n('iceDep')/100,years))/years/12;
+ const ed=ep*(1-Math.pow(1-n('evDep')/100,years))/years/12;
+ const hUse=iceFuel+his+hi+hr, eUse=evEnergy+eis+ei+er;
+ const hTotal=hUse+hd, eTotal=eUse+ed;
+ const hResidual=hp*Math.pow(1-n('iceDep')/100,years);
+ const eResidual=ep*Math.pow(1-n('evDep')/100,years);
+ const hFive=hUse*12*years+(hp-hResidual);
+ const eFive=eUse*12*years+(ep-eResidual);
+ const vals={
+ iceMonthly:hTotal,evMonthly:eTotal,deltaMonthly:eTotal-hTotal,purchaseGap:ep-hp,
+ iceFuel,evEnergy,iceInsM:his,evInsM:eis,iceTaxM:hi,evTaxM:ei,
+ iceRevM:hr,evRevM:er,iceDepM:hd,evDepM:ed,iceTotal:hTotal,evTotal:eTotal,
+ iceResale:hResidual,evResale:eResidual,iceFive:hFive,evFive:eFive
+ };
+ Object.entries(vals).forEach(([id,v])=>$(id).textContent=money(v));
+ const diff=eFive-hFive;
+ $('conclusion').textContent= diff<0
+ ? `Com estas premissas, o Dolphin Mini fica ${money(-diff)} mais barato no custo econômico acumulado de ${years} anos.`
+ : `Com estas premissas, o HB20 fica ${money(diff)} mais barato no custo econômico acumulado de ${years} anos.`;
+}
+function drawChart(){
+ const canvas=$('costChart'), ctx=canvas.getContext('2d');
+ const rect=canvas.getBoundingClientRect(), dpr=window.devicePixelRatio||1;
+ canvas.width=Math.max(320,rect.width)*dpr; canvas.height=300*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=Math.max(320,rect.width), H=300, L=64,R=18,T=18,B=42;
+ const km=n('km'), years=Math.max(1,n('years')), city=Math.min(100,n('city'))/100;
+ const hp=n('icePrice'), ep=n('evPrice');
+ const hFuel=km*n('gas')*(city/n('iceCity')+(1-city)/n('iceRoad'));
+ const eFuel=km*n('evUse')/100*n('electricity');
+ const hFixed=n('iceInsurance')/12+hp*n('iceTax')/1200+n('iceReview')/12;
+ const eFixed=n('evInsurance')/12+ep*n('evTax')/1200+n('evReview')/12;
+ const hRate=n('iceDep')/100, eRate=n('evDep')/100;
+ const mode=$('axis').value, maxX=mode==='year'?years:years*km;
+ const count=100, Hdata=[], Edata=[]; let maxY=0;
+ for(let i=0;i<=count;i++){
+   const x=maxX*i/count, t=mode==='year'?x:(km>0?x/km:0), months=t*12;
+   const hv=(hFuel+hFixed)*months+hp*(1-Math.pow(1-hRate,t));
+   const ev=(eFuel+eFixed)*months+ep*(1-Math.pow(1-eRate,t));
+   Hdata.push([x,hv]); Edata.push([x,ev]); maxY=Math.max(maxY,hv,ev);
+ }
+ maxY=Math.max(1000,Math.ceil(maxY/5000)*5000);
+ ctx.clearRect(0,0,W,H); ctx.font='11px system-ui'; ctx.fillStyle='#64717e'; ctx.strokeStyle='#e6ebef'; ctx.lineWidth=1;
+ for(let j=0;j<=4;j++){const y=T+(H-T-B)*j/4;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(W-R,y);ctx.stroke();ctx.fillText(money(maxY*(1-j/4)).replace(',00',''),4,y+4)}
+ for(let j=0;j<=4;j++){const x=L+(W-L-R)*j/4;ctx.fillText(mode==='year'?(maxX*j/4).toFixed(1)+' a':Math.round(maxX*j/4).toLocaleString('pt-BR')+' km',x-18,H-15)}
+ const px=x=>L+(W-L-R)*x/maxX, py=y=>T+(H-T-B)*(1-y/maxY);
+ function line(data,color){ctx.beginPath();data.forEach((pt,i)=>{const x=px(pt[0]),y=py(pt[1]);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=2.8;ctx.stroke()}
+ line(Hdata,'#2878c7');line(Edata,'#15966b');
+ ctx.fillStyle='#2878c7';ctx.fillRect(L,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('HB20',L+15,H-2);
+ ctx.fillStyle='#15966b';ctx.fillRect(L+75,H-5,10,3);ctx.fillStyle='#17202a';ctx.fillText('Dolphin Mini',L+90,H-2);
+ // Locate first crossing by interpolation between sampled cumulative-cost curves.
+ let cross=null;
+ for(let i=1;i<Hdata.length;i++){const d0=Edata[i-1][1]-Hdata[i-1][1],d1=Edata[i][1]-Hdata[i][1];if(d0===0||d0*d1<0){const f=(d0===d1)?0:d0/(d0-d1);cross=Hdata[i-1][0]+f*(Hdata[i][0]-Hdata[i-1][0]);break}}
+ $('crossing').textContent=cross===null?'As curvas não se cruzam dentro do período selecionado. Isso significa que, com estas premissas, um carro não passa o outro em custo acumulado durante o intervalo mostrado.':`Ponto de cruzamento estimado: ${mode==='year'?cross.toFixed(1)+' anos':Math.round(cross).toLocaleString('pt-BR')+' km acumulados'}. Nesse ponto, os custos acumulados ficam aproximadamente iguais.`;
+}
+const originalCalculate=calculate;
+calculate=function(){originalCalculate();drawChart()};
+ids.forEach(id=>$(id).addEventListener('input',calculate));
+$('axis').addEventListener('change',drawChart);
+window.addEventListener('resize',drawChart);
+calculate();
+</script>
+</body>
+</html>
