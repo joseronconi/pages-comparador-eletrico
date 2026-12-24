@@ -157,9 +157,11 @@ function calculate(){updateVehicleNames();
  };
  Object.entries(vals).forEach(([id,v])=>$(id).textContent=money(v));
  const diff=eFive-hFive;
+ const name1=$('iceName').value.trim()||'Veículo 1';
+ const name2=$('evName').value.trim()||'Veículo 2';
  $('conclusion').textContent= diff<0
- ? `Com estas premissas, o Dolphin Mini fica ${money(-diff)} mais barato no custo econômico acumulado de ${years} anos.`
- : `Com estas premissas, o HB20 fica ${money(diff)} mais barato no custo econômico acumulado de ${years} anos.`;
+ ? `Com estas premissas, ${name2} fica ${money(-diff)} mais barato no custo econômico acumulado de ${years} anos.`
+ : `Com estas premissas, ${name1} fica ${money(diff)} mais barato no custo econômico acumulado de ${years} anos.`;
 }
 function drawChart(){
  const canvas=$('costChart'), ctx=canvas.getContext('2d');
